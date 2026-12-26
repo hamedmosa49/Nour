@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#16070c">
+
+    <title>A Secret Letter</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="letter-page">
+
+    <div class="snow-container" id="snow"></div>
+    <div class="letter-glow"></div>
+
+    <!-- Background Music -->
+    <audio id="letter-music" autoplay loop>
+        <source src="Nouran.mp4" type="audio/mp4">
+    </audio>
+
+    <button class="letter-music-button" id="letter-music-button">
+        ♫ <span id="letter-music-status">Music On</span>
+    </button>
+
+    <main class="letter-content">
+
+        <div class="letter-label">
+            ✦ A MESSAGE FROM THE HEART ✦
+        </div>
+
+        <h1 class="letter-title">
+            A Secret Letter
+        </h1>
+
+        <p class="letter-subtitle">
+            There's something I wanted you to read...
+        </p>
+
+        <!-- Envelope -->
+        <button class="envelope" id="envelope" aria-label="Open the secret letter">
+
+            <div class="envelope-back"></div>
+
+            <div class="envelope-paper"></div>
+
+            <div class="envelope-flap" id="envelope-flap"></div>
+
+            <div class="envelope-heart">♥</div>
+
+        </button>
+
+        <h1 class="envelope-hint" id="envelope-hint">
+            ✨ اضغطي على الظرف لفتح الرسالة ✨
+        </h1>
+
+        <!-- Letter -->
+        <section class="secret-letter" id="secret-letter">
+
+            <div class="letter-paper">
+
+                <div class="letter-paper-decoration">✦</div>
+
+                <h2>To Someone Special ❤️</h2>
+
+                <div class="letter-divider">✧ ❄ ✧</div>
+
+                <p id="letter-text"></p>
+
+                <div class="letter-signature">
+                    With warm wishes, ♡
+                </div>
+
+            </div>
+
+        </section>
+
+        <button class="countdown-next-button" id="countdown-button">
+            One Last Surprise →
+        </button>
+
+        <div class="letter-footer">
+            MADE WITH A LITTLE MAGIC
+        </div>
+
+    </main>
+
+    <script src="js/main.js"></script>
+
+    <script>
+        // =========================
+        // MUSIC
+        // =========================
+
+        const letterMusic = document.getElementById("letter-music");
+        const musicButton = document.getElementById("letter-music-button");
+        const musicStatus = document.getElementById("letter-music-status");
+
+        let musicPlaying = false;
+
+        async function playLetterMusic() {
+
+            try {
+                await letterMusic.play();
+
+                musicPlaying = true;
+                musicStatus.textContent = "Music On";
+
+            } catch (error) {
+
+                musicPlaying = false;
+                musicStatus.textContent = "Play Music";
+
+                console.log("Autoplay blocked:", error);
+            }
+        }
+
+        playLetterMusic();
+
+        document.addEventListener("pointerdown", () => {
+            if (!musicPlaying) {
+                playLetterMusic();
+            }
+        }, { once: true });
+
+        musicButton.addEventListener("click", async () => {
+
+            if (musicPlaying) {
+
+                letterMusic.pause();
+                musicPlaying = false;
+                musicStatus.textContent = "Play Music";
+
+            } else {
+
+                await playLetterMusic();
+
+            }
+        });
+
+
+        // =========================
+        // OPEN ENVELOPE
+        // =========================
+
+        const envelope = document.getElementById("envelope");
+        const envelopeFlap = document.getElementById("envelope-flap");
+        const envelopeHint = document.getElementById("envelope-hint");
+        const secretLetter = document.getElementById("secret-letter");
+        const letterText = document.getElementById("letter-text");
+
+        let letterOpened = false;
+
+        const message = `مع بداية سنة جديدة، حبيت أسيبلك رسالة صغيرة وسط كل المفاجآت دي.
+
+أتمنى السنة دي تكون بداية لحاجات جميلة في حياتك، وتكون مليانة ضحك وراحة بال ونجاحات تستاهليها.
+
+يمكن الكلمات بسيطة، لكن أتمنى إنها توصلك إحساس إن في حد بيحبك اوي وبيتمنالك الخير والسعادة من قلبه.
+
+خلي ابتسامتك دايمًا حاضرة، ومتخليش أي حاجة تنسيكي قد إيه اللحظات الجميلة تستحق إننا نستمتع بيها.
+
+سنة جديدة سعيدة، وأيام أجمل بإذن الله. ❤️✨`;
+
+        function typeLetter() {
+
+            let index = 0;
+
+            function writeCharacter() {
+
+                if (index < message.length) {
+
+                    letterText.textContent += message[index];
+
+                    index++;
+
+                    setTimeout(writeCharacter, 45);
+
+                }
+
+            }
+
+            writeCharacter();
+        }
+
+        envelope.addEventListener("click", () => {
+
+            if (letterOpened) return;
+
+            letterOpened = true;
+
+            envelope.classList.add("envelope-opened");
+            envelopeFlap.classList.add("flap-open");
+
+            envelopeHint.textContent = "❤️ A little message for you";
+
+            setTimeout(() => {
+
+                secretLetter.classList.add("letter-visible");
+
+                typeLetter();
+
+            }, 700);
+
+        });
+
+
+        // =========================
+        // NEXT PAGE
+        // =========================
+
+        document.getElementById("countdown-button")
+            .addEventListener("click", () => {
+
+                window.location.href = "my-message.html";
+
+            });
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Little Something For You</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="my-message-page">
+
+    <div class="snow-container" id="snow"></div>
+
+    <audio id="my-message-music" autoplay loop>
+        <source src="p.mp4" type="audio/mp4">
+    </audio>
+
+    <button class="message-music-button" id="message-music-button">
+        <span id="message-music-status">♫ Music On</span>
+    </button>
+
+    <main class="my-message-container">
+
+        <div class="message-glow"></div>
+
+        <p class="my-message-label">A PERSONAL MESSAGE</p>
+
+        <h1 class="my-message-title">
+            A Little Something
+            <span>For You</span>
+        </h1>
+
+        <p class="my-message-subtitle">
+            There's something I wanted to tell you...
+        </p>
+
+        <div class="personal-message-card">
+
+            <div class="message-top-icon">✦</div>
+
+            <div class="message-paragraphs" id="message-paragraphs">
+
+                <p>
+                    كده للأسف الموقع خلص 🫩
+                </p>
+
+                <p>
+                    بس قبل ما يخلص، حبيت أحكيلك حاجة...
+                </p>
+
+                <p>
+                    بصي بقى يا نور، أنا اكتشفت إن البرمجة بتجيبلي فلوس،
+                    آه، وفلوس محترمة كمان. بس أنا كشاب عندي حاجات بشتريها
+                    ومصاريفي، بلاقي إن الفلوس مش بيفضل منها مبلغ كبير.
+                </p>
+
+                <p>
+                    وعشان كده بدأت أتعلم حاجات تانية، زي الـ
+                    <span class="gold-text">AI Automation</span>،
+                    وقررت أستعين بربنا وأبدأ شركة صغيرة كده أشتغل من خلالها.
+                </p>
+
+                <div class="company-name">
+                    <span>And I decided to name it</span>
+                    <strong>NOUR</strong>
+                    <span class="company-star">✦</span>
+                </div>
+
+                <p>
+                    وقررت أسميها «نور».
+                </p>
+
+                <p>
+                    والله كل الفلوس اللي هتيجي منها هحطها على جنب
+                    وأخليها لحد ما أخلص جامعتي...
+                    إنتِ فاهمة بقى 😂❤️
+                </p>
+
+                <p>
+                    وطبعًا أول ما أعمل الشركة هقولك على طول.
+                </p>
+
+                <p>
+                    سلام بقى، عشان ورايا مشاغل كتير 🤗
+                </p>
+
+                <p class="final-love">
+                    بحبك ❤️🫶
+                </p>
+
+            </div>
+
+            <div class="message-bottom-decoration">✧ ✦ ✧</div>
+
+        </div>
+
+        <p class="message-footer">
+            A small story from my world.
+        </p>
+
+        <button class="message-next-button" id="message-next-button">
+            Continue To The Countdown
+            <span>←</span>
+        </button>
+
+    </main>
+
+    <script src="js/main.js"></script>
+
+    <script>
+        const messageMusic = document.getElementById("my-message-music");
+        const musicButton = document.getElementById("message-music-button");
+        const musicStatus = document.getElementById("message-music-status");
+
+        const paragraphs = document.querySelectorAll(
+            "#message-paragraphs > p, #message-paragraphs > .company-name"
+        );
+
+        const nextButton = document.getElementById("message-next-button");
+
+        let musicPlaying = false;
+
+        async function playMessageMusic() {
+            try {
+                await messageMusic.play();
+                musicPlaying = true;
+                musicStatus.textContent = "♫ Music On";
+            } catch (error) {
+                musicPlaying = false;
+                musicStatus.textContent = "♫ Play Music";
+            }
+        }
+
+        musicButton.addEventListener("click", async () => {
+            if (messageMusic.paused) {
+                await playMessageMusic();
+            } else {
+                messageMusic.pause();
+                musicPlaying = false;
+                musicStatus.textContent = "♫ Music Off";
+            }
+        });
+
+        // محاولة تشغيل الموسيقى
+        playMessageMusic();
+
+        // إعادة المحاولة بعد أول تفاعل مع الصفحة
+        document.addEventListener("pointerdown", () => {
+            if (!musicPlaying) {
+                playMessageMusic();
+            }
+        }, { once: true });
+
+        // إظهار الكلام تدريجيًا
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("paragraph-visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.15
+        });
+
+        paragraphs.forEach(paragraph => {
+            observer.observe(paragraph);
+        });
+
+        // الانتقال للعد التنازلي
+        nextButton.addEventListener("click", () => {
+            window.location.href = "celebration.html";
+        });
+    </script>
+
+</body>
+
+</html>

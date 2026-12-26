@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#16070c">
+
+    <title>Your Special Gift</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="gift-page">
+
+    <div class="snow-container" id="snow"></div>
+
+    <div class="gift-glow"></div>
+
+    <main class="gift-content">
+
+        <div class="gift-label">
+            ✦ A LITTLE SURPRISE ✦
+        </div>
+
+        <h1 class="gift-title">
+            A Gift For You
+        </h1>
+
+        <p class="gift-subtitle" id="gift-instruction">
+            Something special is waiting for you...
+        </p>
+
+        <!-- Gift Box -->
+        <div class="gift-scene">
+
+            <div class="gift-sparkles">✦ ✧ ✦</div>
+
+            <button class="gift-box" id="gift-box" aria-label="Open your gift">
+
+                <div class="gift-lid" id="gift-lid">
+                    <div class="gift-lid-ribbon"></div>
+                    <div class="gift-bow">🎀</div>
+                </div>
+
+                <div class="gift-body">
+                    <div class="gift-ribbon"></div>
+                    <div class="gift-ribbon-horizontal"></div>
+                </div>
+
+                <div class="gift-shadow"></div>
+
+            </button>
+
+            <div class="gift-light" id="gift-light">✨</div>
+
+        </div>
+
+        <!-- Message after opening -->
+        <div class="gift-message" id="gift-message">
+
+            <h2>Surprise! ❤️</h2>
+
+            <p>
+                There's something special waiting for you...
+                <br>
+                And this is just the beginning!
+            </p>
+
+            <button class="wishes-button" id="wishes-button">
+                Open Your Wishes
+                <span>→</span>
+            </button>
+
+        </div>
+
+        <div class="gift-footer">
+            MADE WITH A LITTLE CHRISTMAS MAGIC
+        </div>
+
+    </main>
+
+    <script src="js/main.js"></script>
+    <script src="js/pages.js"></script>
+
+    <script>
+        const giftBox = document.getElementById("gift-box");
+        const giftInstruction = document.getElementById("gift-instruction");
+        const giftMessage = document.getElementById("gift-message");
+        const giftLid = document.getElementById("gift-lid");
+        const giftLight = document.getElementById("gift-light");
+        const wishesButton = document.getElementById("wishes-button");
+
+        let giftOpened = false;
+
+        giftBox.addEventListener("click", () => {
+
+            if (giftOpened) return;
+
+            giftOpened = true;
+
+            giftBox.classList.add("opened");
+            giftLid.classList.add("lid-open");
+
+            giftInstruction.textContent = "A little surprise, just for you!";
+
+            giftLight.classList.add("light-show");
+
+            setTimeout(() => {
+                giftMessage.classList.add("message-show");
+            }, 700);
+
+        });
+
+        wishesButton.addEventListener("click", () => {
+            window.location.href = "wishes.html";
+        });
+    </script>
+
+</body>
+
+</html>

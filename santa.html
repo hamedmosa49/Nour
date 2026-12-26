@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santa's Surprise</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="santa-page">
+
+    <div class="snow-container" id="snow"></div>
+
+    <div class="santa-glow"></div>
+
+    <main class="santa-content">
+
+        <div class="santa-label">
+            ✦ A SPECIAL CHRISTMAS MESSAGE ✦
+        </div>
+
+        <div class="santa-character">
+            🎅
+        </div>
+
+        <h1 class="santa-title">
+            Ho Ho Ho!
+        </h1>
+
+        <div class="santa-card">
+
+            <h2>I've Got Something For You!</h2>
+
+            <p>
+                Hello, special Nour!
+                <br><br>
+                I heard that someone deserves
+                a little extra happiness this year.
+                <br><br>
+                And guess what?
+                I have a special surprise waiting for you!
+            </p>
+
+            <div class="santa-stars">✦ ✧ ✦</div>
+
+        </div>
+
+        <button class="santa-button" id="gift-button">
+            Discover Your Gift
+            <span>➜</span>
+        </button>
+
+        <div class="santa-footer">
+            Made with a little Christmas magic ✨
+        </div>
+
+    </main>
+
+    <script src="js/main.js"></script>
+    <script src="js/pages.js"></script>
+
+    <script>
+        document.getElementById("gift-button").addEventListener("click", () => {
+            window.location.href = "gift.html";
+        });
+    </script>
+
+</body>
+
+</html>

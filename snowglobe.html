@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d1b">
+    <title>A Little Winter Magic</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="snowglobe-page">
+
+    <div class="snow-container" id="snow"></div>
+    <div class="snowglobe-glow"></div>
+
+    <main class="snowglobe-content">
+
+        <div class="snowglobe-label">✦ A LITTLE WINTER MAGIC ✦</div>
+
+        <h1 class="snowglobe-title">A World of Magic</h1>
+
+        <p class="snowglobe-subtitle">
+            A tiny world filled with beautiful moments.
+        </p>
+
+        <button class="snowglobe-scene" id="snowglobe" aria-label="Shake the snow globe">
+
+            <div class="globe-glass">
+
+                <div class="globe-background"></div>
+
+                <div class="globe-moon">☾</div>
+
+                <div class="globe-stars">✦　✧　✦</div>
+
+                <div class="globe-house">🏠</div>
+                <div class="globe-tree">🎄</div>
+
+                <div class="globe-ground"></div>
+
+                <div class="globe-snow" id="globe-snow"></div>
+
+                <div class="globe-shine"></div>
+
+            </div>
+
+            <div class="globe-neck"></div>
+            <div class="globe-base">
+                <span>MAGIC</span>
+            </div>
+
+        </button>
+
+        <p class="shake-hint" id="shake-hint">
+            ✨ Tap the globe to make it snow ✨
+        </p>
+
+        <div class="snowglobe-message">
+            <h2>Little Moments, Beautiful Memories</h2>
+
+            <p>
+                Sometimes the smallest moments create
+                the most beautiful memories.
+            </p>
+        </div>
+
+        <button class="letter-next-button" id="letter-button">
+            Continue the Magic →
+        </button>
+
+        <div class="snowglobe-footer">
+            MADE WITH A LITTLE MAGIC
+        </div>
+
+    </main>
+
+    <script src="js/main.js"></script>
+
+    <script>
+        const globe = document.getElementById("snowglobe");
+        const globeSnow = document.getElementById("globe-snow");
+        const shakeHint = document.getElementById("shake-hint");
+
+        function createGlobeSnow() {
+
+            for (let i = 0; i < 25; i++) {
+
+                const flake = document.createElement("span");
+
+                flake.className = "globe-snowflake";
+                flake.textContent = "❄";
+
+                flake.style.left = Math.random() * 100 + "%";
+                flake.style.animationDuration = (2 + Math.random() * 3) + "s";
+                flake.style.animationDelay = Math.random() * 2 + "s";
+                flake.style.fontSize = (7 + Math.random() * 9) + "px";
+
+                globeSnow.appendChild(flake);
+
+            }
+
+        }
+
+        createGlobeSnow();
+
+        globe.addEventListener("click", () => {
+
+            globe.classList.remove("shaking");
+
+            void globe.offsetWidth;
+
+            globe.classList.add("shaking");
+
+            for (let i = 0; i < 15; i++) {
+
+                const flake = document.createElement("span");
+
+                flake.className = "globe-snowflake";
+                flake.textContent = "❄";
+
+                flake.style.left = Math.random() * 100 + "%";
+                flake.style.animationDuration = (2 + Math.random() * 2) + "s";
+                flake.style.fontSize = (8 + Math.random() * 10) + "px";
+
+                globeSnow.appendChild(flake);
+
+                setTimeout(() => flake.remove(), 4500);
+
+            }
+
+            shakeHint.textContent = "❄ A little more magic for you!";
+
+        });
+
+        document.getElementById("letter-button").addEventListener("click", () => {
+            window.location.href = "letter.html";
+        });
+    </script>
+
+</body>
+
+</html>

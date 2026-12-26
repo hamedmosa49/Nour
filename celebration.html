@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Last Surprise</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="celebration-page">
+
+    <!-- COUNTDOWN -->
+    <section id="countdown-screen" class="ending-screen active">
+
+        <p class="ending-label">ONE LAST THING...</p>
+
+        <h1>WAIT FOR IT 👀</h1>
+
+        <div id="ending-number">5</div>
+
+        <p class="ending-hint">Your final surprise is coming...</p>
+
+    </section>
+
+
+    <!-- VIDEO -->
+    <section id="video-screen" class="ending-screen">
+
+        <video id="ending-video" playsinline preload="auto">
+            <source src="Hamed.mp4" type="video/mp4">
+        </video>
+
+        <p id="video-error" class="video-error">
+            تعذر تشغيل الفيديو تلقائيًا.
+        </p>
+
+    </section>
+
+
+    <!-- FINAL MESSAGE -->
+    <section id="last-screen" class="ending-screen">
+
+        <div class="last-message-content">
+
+            <div class="last-star">✦</div>
+
+            <h1>
+                بالله عليكي العظمة دي
+                <span>متستاهلش ريبوست كل يوم؟ 😂❤️</span>
+            </h1>
+
+            <div class="last-decoration">✧ ✦ ✧</div>
+
+            <p>THE END ❤️</p>
+
+        </div>
+
+    </section>
+
+
+    <script src="js/main.js"></script>
+
+    <script>
+
+        const countdownScreen =
+            document.getElementById("countdown-screen");
+
+        const videoScreen =
+            document.getElementById("video-screen");
+
+        const lastScreen =
+            document.getElementById("last-screen");
+
+        const endingNumber =
+            document.getElementById("ending-number");
+
+        const endingVideo =
+            document.getElementById("ending-video");
+
+        const videoError =
+            document.getElementById("video-error");
+
+
+        function showEndingScreen(screen) {
+
+            document.querySelectorAll(".ending-screen")
+                .forEach(section => {
+                    section.classList.remove("active");
+                });
+
+            screen.classList.add("active");
+        }
+
+
+        // Countdown: 5 seconds
+
+        let seconds = 5;
+
+        const countdown = setInterval(() => {
+
+            seconds--;
+
+            endingNumber.textContent = seconds;
+
+            endingNumber.classList.remove("number-animation");
+
+            void endingNumber.offsetWidth;
+
+            endingNumber.classList.add("number-animation");
+
+
+            if (seconds <= 0) {
+
+                clearInterval(countdown);
+
+                startFinalVideo();
+
+            }
+
+        }, 1000);
+
+
+        // Start video automatically
+
+        async function startFinalVideo() {
+
+            showEndingScreen(videoScreen);
+
+            try {
+
+                endingVideo.muted = false;
+
+                await endingVideo.play();
+
+            } catch (error) {
+
+                // محاولة التشغيل الصامت عند رفض التشغيل بالصوت
+                try {
+
+                    endingVideo.muted = true;
+
+                    await endingVideo.play();
+
+                } catch (secondError) {
+
+                    videoError.style.display = "block";
+
+                }
+
+            }
+
+        }
+
+
+        // When video finishes
+
+        endingVideo.addEventListener("ended", () => {
+
+            showEndingScreen(lastScreen);
+
+        });
+
+    </script>
+
+</body>
+
+</html>
